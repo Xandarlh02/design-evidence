@@ -12,7 +12,7 @@ This file covers how to position and display field labels in forms. The claims a
 **Exception:** Extremely long desktop forms with many fields may tolerate left-aligned labels to expose more labels at once; the Penzo data does not cover that layout.
 
 ## EV-FORM-002: Do not use placeholder text as the only label
-**Strength:** research-backed
+**Strength:** convention
 **Claim:** Always provide a persistent visible label outside the input field. Never rely on placeholder text alone to identify what a field expects.
 **Evidence:** NN/g's article on placeholder usability identifies seven failure modes, including: placeholder text disappears on focus, straining short-term memory; users cannot review their answers before submission; keyboard users who tab quickly into a field may not read the placeholder before it disappears; eyetracking shows users scan past pre-filled-looking fields; and some placeholders require manual deletion before typing. The article also flags poor contrast and inconsistent screen reader support as accessibility problems.
 **Sources:**
