@@ -55,10 +55,8 @@ Suspected, at the severity they would have if confirmed.
 
 If a visible browser was used under the exception in `browser-drivers.md`,
 the Tested line says "headless: no" followed by the browser used and the
-reason. End the report with a short footer for run notes: where the run
-folder is and either that it will be deleted (screenshot paths stop
-working after cleanup) or that the artefacts are kept at the user's
-request, and any `.playwright-mcp/` folder that is not gitignored.
+reason. End the report with the run-notes footer shown after the template
+(screenshot paths stop working once the run folder is deleted).
 
 **Several targets in one run** (for example two apps, or a production and
 a test URL): open with one combined summary (one line per target with its
