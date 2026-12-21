@@ -21,12 +21,12 @@ This file covers interface motion: when to animate at all, duration and easing, 
 - Material Design 3, "Easing and duration – Applying easing and duration" — https://m3.material.io/styles/motion/easing-and-duration/applying-easing-duration
 - Apple, "Human Interface Guidelines: Motion" — https://developer.apple.com/design/human-interface-guidelines/motion
 **Applies when:** setting durations for transitions, micro-interactions and component animations, on web and native apps.
-**Exception:** Material's newer spring-based system defines motion by stiffness and damping rather than fixed durations, with fast, default and slow speeds for small, partial-screen and full-screen motion.
+**Exception:** Material's expressive update moves components to a spring-based motion physics system; it says the easing and duration system is still used for transitions.
 
 ## EV-MOTION-003: Ease motion rather than moving linearly; decelerate on entry, accelerate on exit, and make exits quicker than entrances
 **Strength:** standard
 **Claim:** Do not animate position or size at a constant speed. Elements entering should start fast and settle (decelerate); elements leaving for good should speed away (accelerate). Give exits a shorter duration than entrances.
-**Evidence:** NN/g says "Completely linear motion looks weird and unnatural to users", recommends ease-out for most animations because it feels responsive and lets the eye settle on where the element stops, uses ease-in for elements leaving, and says entering objects usually need slightly longer than exiting ones, for example "a popup window may take 300ms to appear, but only 200 or 250ms to disappear". Material says transitions without easing look stiff and mechanical, assigns decelerate easing to elements entering the screen and accelerate easing to elements exiting permanently, and says exits use shorter durations because "Exit transitions are faster because they require less attention than a person's next task." Material adds that standard easing is the fallback on platforms that do not support its emphasised curves, such as iOS and the web.
+**Evidence:** NN/g says "Completely linear motion looks weird and unnatural to users", recommends ease-out for most animations because it feels responsive and lets the eye settle on where the element stops, notes that ease-in is sometimes used for elements leaving but can feel unresponsive, and says entering objects usually need slightly longer than exiting ones, for example "a popup window may take 300ms to appear, but only 200 or 250ms to disappear". Material says transitions without easing look stiff and mechanical, assigns decelerate easing to elements entering the screen and accelerate easing to elements exiting permanently, and says exits use shorter durations because "Exit transitions are faster because they require less attention than a person's next task." Material adds that standard easing is the fallback on platforms that do not support its emphasised curves, such as iOS and the web.
 **Sources:**
 - Page Laubheimer, "Executing UX Animations: Duration and Motion Characteristics", Nielsen Norman Group, 2020 — https://www.nngroup.com/articles/animation-duration/
 - Material Design 3, "Easing and duration – Applying easing and duration" — https://m3.material.io/styles/motion/easing-and-duration/applying-easing-duration
@@ -93,7 +93,7 @@ This file covers interface motion: when to animate at all, duration and easing, 
 **Sources:**
 - W3C, "Understanding SC 2.2.2: Pause, Stop, Hide", WCAG 2.2 — https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
 - Apple, "Human Interface Guidelines: Accessibility" — https://developer.apple.com/design/human-interface-guidelines/accessibility
-**Applies when:** web content claiming WCAG conformance at any level, and Apple-platform apps that play media or animate content automatically.
+**Applies when:** web content claiming WCAG conformance at any level, and Apple-platform apps that autoplay audio or video.
 **Exception:** WCAG exempts motion that is essential to the activity, and notes that a loading animation can count as essential if interaction cannot happen during that phase and not showing progress could make people think the content is frozen or broken.
 
 ## EV-MOTION-010: Nothing may flash more than three times a second

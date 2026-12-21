@@ -54,7 +54,7 @@ This file covers the requirements and platform guidance for pointer and touch ta
 
 ## EV-A11Y-019: Apple sets a default and a smaller minimum control size per platform (iOS and iPadOS: 44x44pt default, 28x28pt minimum)
 **Strength:** standard
-**Claim:** On Apple platforms, use each platform's default control size and never go below its minimum: iOS and iPadOS 44x44 pt default and 28x28 pt minimum; macOS 28x28 pt and 20x20 pt; tvOS 66x66 pt and 56x56 pt; visionOS 60x60 pt and 28x28 pt; watchOS 44x44 pt and 28x28 pt. Apple's iOS minimum of 28 pt is well below Material's 48dp touch target (EV-A11Y-018); the platforms disagree on the floor.
+**Claim:** On Apple platforms, aim for each platform's default control size and try not to go below its minimum: iOS and iPadOS 44x44 pt default and 28x28 pt minimum; macOS 28x28 pt and 20x20 pt; tvOS 66x66 pt and 56x56 pt; visionOS 60x60 pt and 28x28 pt; watchOS 44x44 pt and 28x28 pt. Apple's iOS minimum of 28 pt is well below Material's 48dp touch target (EV-A11Y-018); the platforms disagree on the floor.
 **Evidence:** Apple's Accessibility guidance, under Mobility, tells designers to "Offer sufficiently sized controls" and to strive to meet the recommended minimum control size for each platform, giving a table with a default and a minimum control size per platform (the values above). On a Mac with a touch display, Apple's Gestures guidance says to make tap targets bigger rather than the controls themselves, keeping layout and control size unchanged for keyboard and pointer users. EV-A11Y-010 sets the 44 point default beside Material's 48dp target.
 **Sources:**
 - Apple, "Human Interface Guidelines: Accessibility", Mobility — https://developer.apple.com/design/human-interface-guidelines/accessibility

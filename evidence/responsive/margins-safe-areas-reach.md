@@ -48,7 +48,7 @@ This file covers the edges and ergonomics of a responsive layout: window margins
 
 ## EV-RESP-014: In desktop windows, keep critical controls away from the bottom edge
 **Strength:** standard
-**Claim:** On desktop, do not put essential controls or information at the bottom of a window, and replace bottom sheets with menus, side sheets or dialogs. This is the opposite of the handheld advice in EV-RESP-013, and both Apple and Material state it.
+**Claim:** On desktop, do not put essential controls or information at the bottom of a window, and consider replacing bottom sheets with menus, side sheets or dialogs. This is the opposite of the handheld advice in EV-RESP-013; Apple states the bottom-edge rule and Material's bottom-sheet guidance points the same way.
 **Evidence:** Apple's Layout page says for macOS to avoid placing controls or critical information at the bottom of a window because people often move windows so the bottom edge is below the screen; its Windows page likewise advises against critical information or actions in a bottom bar. Material 3's desktop guidance says bottom sheets on desktop "often require excessive cursor travel and can obstruct primary content", recommends context menus, side sheets or dialogs instead, and notes that attention on desktop is focused higher on the screen; a bottom sheet used on desktop must be detached from the bottom edge.
 **Sources:**
 - Apple, "Human Interface Guidelines: Layout", macOS — https://developer.apple.com/design/human-interface-guidelines/layout
@@ -65,12 +65,12 @@ This file covers the edges and ergonomics of a responsive layout: window margins
 - Apple, "Human Interface Guidelines: Layout", Adaptability — https://developer.apple.com/design/human-interface-guidelines/layout
 - Apple, "Human Interface Guidelines: Designing for iOS", Best practices — https://developer.apple.com/design/human-interface-guidelines/designing-for-ios
 - Material Design 3, "Breakpoints: Overview" — https://m3.material.io/foundations/layout/breakpoints/overview
-**Applies when:** web content claiming WCAG 2.1 or 2.2 AA conformance; iOS and iPadOS apps (Apple); Android and web layouts (Material).
+**Applies when:** web content claiming WCAG 2.1 or 2.2 AA conformance (do not lock orientation); iOS and iPadOS apps should adapt to orientation, though Apple accepts orientation-locked apps such as landscape-only games; Android and web layouts (Material).
 **Exception:** WCAG exempts content where a specific orientation is essential, giving a bank check, a piano application, slides for a projector or television, and virtual reality as examples.
 
 ## EV-RESP-016: Content must reflow at a width of 320 CSS px without two-dimensional scrolling
 **Strength:** standard
-**Claim:** Vertically scrolling web content must be usable at a viewport 320 CSS pixels wide (horizontally scrolling content at 256 CSS pixels tall) without loss of information or functionality and without scrolling in both directions. Content that genuinely needs two dimensions, such as a data table or map, may scroll both ways, but only inside its own container so the rest of the page still reflows.
+**Claim:** Vertically scrolling web content must be usable at a viewport 320 CSS pixels wide (horizontally scrolling content at 256 CSS pixels tall) without loss of information or functionality and without scrolling in both directions. Content that genuinely needs two dimensions, such as a data table or map, may scroll both ways, preferably inside its own container; the rest of the content must still reflow.
 **Evidence:** WCAG 2.2 SC 1.4.10 Reflow (Level AA) requires presentation without scrolling in two dimensions for "Vertical scrolling content at a width equivalent to 320 CSS pixels" and horizontal scrolling content at a height equivalent to 256 CSS pixels; 320 CSS pixels equals a 1280 CSS pixel viewport at 400% zoom. The exception covers images needed for understanding (maps, diagrams), video, games, presentations, data tables and interfaces that must keep toolbars in view. The Understanding document says the exception applies only to that section: a table rendered in its own scrollable container passes, while paragraphs forced into horizontal scrolling by it fail. It also strongly suggests that sticky or fixed toolbars, navigation and sidebars become static, or user-toggleable, at smaller viewport sizes.
 **Sources:**
 - W3C, "Understanding SC 1.4.10: Reflow", WCAG 2.2 — https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
@@ -92,4 +92,4 @@ This file covers the edges and ergonomics of a responsive layout: window margins
 **Sources:**
 - Apple, "Human Interface Guidelines: Scroll views", Best practices — https://developer.apple.com/design/human-interface-guidelines/scroll-views
 - W3C, "Understanding SC 1.4.10: Reflow", WCAG 2.2, Carousels and carousel-like widgets — https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
-**Applies when:** iOS, iPadOS, macOS and visionOS apps (Apple) and web pages (WCAG) that combine scrolling lists, carousels or panels.
+**Applies when:** iOS, iPadOS, macOS and visionOS apps (Apple) that combine scrolling lists, carousels or panels; for web pages WCAG addresses only the horizontal-carousel case.
