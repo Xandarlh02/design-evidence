@@ -61,16 +61,20 @@ told the user why, and they have agreed in this conversation.
 4. **Delegate the driving** to one subagent, with its model set explicitly.
    Follow any user or project instruction that names the model for browser
    or visual checks; otherwise use the most capable vision model available.
-   Brief it per the protocol's subagent contract. If no subagent tool
-   exists, run the same protocol yourself (its "Inline fallback").
-5. **Re-check.** In the main session, view the screenshot behind every
-   Blocker and Major, confirm each claim ID exists and you read it this
-   session, then set final severities and the verdict.
+   Brief it per the protocol's subagent contract. If you are already a
+   subagent, or cannot delegate for any other reason, drive it yourself
+   with the same scope and viewport matrix (the protocol's "Inline
+   driving"). Never shrink scope silently.
+5. **Re-check.** View the screenshot behind every Blocker and Major,
+   confirm each claim ID exists and you read it this session (your reading
+   notes suffice; see `report-format.md`), then set final severities and
+   the verdict.
 6. **Report** as `report-format.md` specifies.
 7. **Clean up.** Close every browser, context and process the run opened,
    the subagent's included, and confirm none is still running. Delete the
-   run folder unless the user asked to keep it; if they may want the
-   screenshots, say where they are first (report paths die with cleanup).
+   run folder and any file the run created elsewhere unless the user asked
+   to keep them; if they may want the screenshots, say where they are first
+   (report paths die with cleanup).
 
 ## Output format
 

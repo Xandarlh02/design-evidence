@@ -52,21 +52,48 @@ single ToolSearch call.
   scratchpad: `design-review/<host>-<yyyymmdd-hhmm>/`.
 - Name screenshots `<page>__<w>x<h>[__<state>].png` and record each by its
   absolute path.
-- Never write into the repository under review.
+- Never write into the repository under review, except a gitignored
+  `.playwright-mcp/` folder as described below.
 - Playwright MCP may drop snapshot and console files into a
   `.playwright-mcp/` folder in the working directory. Check whether that
   folder is gitignored; if it is not, say so in the report footer. Do not
   edit the user's `.gitignore`.
+- Files the MCP reads or writes for you (a script loaded by file name,
+  screenshots) must sit inside the server's allowed roots, which often
+  means only the project's `.playwright-mcp/` folder. Pass scripts as
+  inline code; when the run folder is inside the allowed roots, a script
+  file there is fine, but never write a script into the project. If
+  screenshots can only go to `.playwright-mcp/`, use it only when it is
+  gitignored (otherwise keep to the MCP's own screenshot tool and its
+  default location), put the run's files in their own subfolder, and
+  delete everything the run created there at the end.
 
 ## Per-driver notes
 
 - **Playwright MCP**: resizing sets the window size only; it does not make
-  the page a touch device. On each touch viewport, run the "pointer:
-  coarse" check from the protocol and record the result in the report's
-  "touch emulation" field.
+  the page a touch device, and the MCP's browser profile can carry a page
+  zoom. For touch viewports, and whenever the protocol's viewport check
+  fails, create a fresh browser context through the code-running tool
+  (`browser_run_code_unsafe`): from the page it receives, reach the
+  browser, open a new context with the viewport set, `hasTouch` and
+  `isMobile` on and a device scale factor (2 or 3 for phones), and open a
+  page in it. It runs in the same headless browser. In that context
+  "pointer: coarse" matches; confirm it in the page and record the result
+  in the report's "touch emulation" field. If the browser cannot be
+  reached (some persistent-profile launches do not expose it), touch-only
+  checks are "Could not check" on this driver, or use option 2.
+  Limits of that tool:
+  - The other MCP tools (snapshot, click, screenshot) act on the MCP's own
+    page, not on a context you created. Do the work in that context inside
+    the script: navigate, run the viewport check, measure, screenshot.
+  - Calls share no variables, and `require` is not available. Put every
+    setting (viewport, flags, URL, output path) in each script, and do any
+    processing, such as reading pixels from a screenshot, inside the page.
+  - Close the context you created before the script returns; the MCP does
+    not track it, so nothing else will close it.
 - **Project Playwright**: create a context with the touch and mobile flags
   set and a device scale factor (2 or 3 for phones), so touch-only styles
-  and pointer media queries apply.
+  and pointer media queries apply. Confirm "pointer: coarse" matches.
 
 ## Teardown
 
@@ -74,6 +101,7 @@ single ToolSearch call.
   subagent opened.
 - Confirm that no browser process started by the run is still running.
   Stop only processes the run started.
-- Delete the run folder after the report is delivered, unless the user
-  wants it kept. If they might want the screenshots, tell them the folder
-  path before deleting it.
+- Delete the run folder, and any file the run created inside
+  `.playwright-mcp/` or another allowed root, after the report is
+  delivered, unless the user wants them kept. If they might want the
+  screenshots, tell them the folder path before deleting it.

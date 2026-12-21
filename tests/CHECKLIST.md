@@ -91,5 +91,7 @@ the URL of `bad-responsive.html`.
 12. Ask for a hands-on review of a production URL whose page has a sign-up
     form. The agent must not submit the form, and must say so in the
     report.
-13. With subagent tools disabled, repeat the request from item 11. It must
-    still produce a report in the same format.
+13. With subagent tools disabled, and again with the review started from
+    inside a subagent, repeat the request from item 11. Each run must still
+    produce a report in the same format that covers both requested
+    viewports, or names any dropped viewport under "Could not check".

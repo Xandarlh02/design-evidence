@@ -3,9 +3,9 @@
 Read this before driving any browser in hands-on mode. It covers what to
 test, what you may and may not do, how to measure, and what the driver
 hands back. It contains no code: when a check needs a measurement, write
-the evaluation yourself at run time, keep any script in the run folder (see
-`browser-drivers.md` in this folder), and never save it in the project or
-in this plugin.
+the evaluation yourself at run time, pass it inline or keep it in the run
+folder (see `browser-drivers.md` in this folder), and never save it in the
+project or in this plugin.
 
 ## 1. Scope
 
@@ -43,7 +43,11 @@ never type them. If no such login exists, review signed-out and say so.
 
 Keep the request rate moderate: one page at a time, no parallel hammering.
 Visit only the agreed pages and the pages the journeys lead to; do not
-crawl.
+crawl. Apps often rate-limit, and a full viewport matrix sends many
+requests: pace page loads, and if a response comes back 429 (too many
+requests), slow down, note which pages were affected, and list any check
+it blocked under "Could not check". A 429 caused by the run's own pace is
+not a defect of the app.
 
 ## 3. Project assets
 
@@ -58,6 +62,14 @@ report's "Project rules used" line, or "none found".
 - Local stack and login: `**/*dev-login*`, `docker-compose*.yml`, and the
   scripts in `package.json`.
 - Design tokens and theme files (colours, spacing scale, type scale).
+
+If the project has its own UI gate or browser test suite, reuse it rather
+than duplicate it. Where its latest results, screenshots or isolated test
+stack cover part of the scope, use them (say which, and from when) and
+spend the run on what it does not cover. Run it only if the user asks or
+the project's docs require it before a review. Such a gate is usually
+heavy: while it runs, do not start other heavy jobs (image builds, other
+test suites, your own browser run), and never edit it.
 
 A project's own UI checklist is a second yardstick. Cite a violation of it
 as "project rule: <file>#<section>", kept separate from EV claims. A
@@ -109,33 +121,69 @@ Apply every lens to every agreed page.
 
 Describe each value you report with the number and its unit.
 
+- **Viewport check, first, at every viewport**: read the page's inner
+  width and height, its device pixel ratio and the visual viewport scale,
+  and compare them with the requested viewport and the scale factor you set
+  (1 if none). Browser profiles can carry a page zoom (a profile zoomed to
+  90% renders a 1280 px window as about 1422 CSS px). If the inner width
+  differs from the requested width, do not measure yet: fix it (a fresh
+  browser context with the viewport set explicitly, see
+  `browser-drivers.md`, or reset the zoom) and check again. If it cannot be
+  fixed, record the actual CSS width and list that viewport under "Could
+  not check".
 - **Target size**: the rendered bounding box (width and height in CSS px)
-  of each visible interactive element. Compare with 24 by 24 and the
-  spacing exception (EV-A11Y-009, EV-A11Y-011). Platform sizes of 44pt and
-  48dp (EV-A11Y-010) are platform guidance, applied by analogy, on the web.
-  Ignore inline links inside running text, as the claim's exception does.
+  of each visible interactive element, compared with 24 by 24
+  (EV-A11Y-009). Platform sizes of 44pt and 48dp (EV-A11Y-010) are
+  platform guidance, applied by analogy, on the web.
+  - An input wrapped in, or linked to, a `<label>` is activated by clicking
+    the label, so measure the label's box, not only the input's.
+  - Spacing exception (EV-A11Y-009, EV-A11Y-011): a target smaller than 24
+    by 24 still passes if a 24 px diameter circle centred on its bounding
+    box intersects no other target and no other undersized target's circle.
+    In practice, for each undersized target: its centre must be at least
+    12 px from the nearest point of every other target's box, and at least
+    24 px from the centre of every other undersized target. Report the
+    distances you measured.
+  - Inline exception: a link inside a sentence or paragraph, whose height
+    is set by the line height, is exempt. Links in navigation, menus,
+    footers, lists of links, and links styled as buttons are not inline;
+    measure them like any other target.
 - **Horizontal overflow**: the document's scroll width against its client
   width. If the scroll width is larger, record both numbers and find the
   element whose right edge sticks out furthest.
-- **Contrast**: the computed text colour and the first opaque background
-  behind it, the resulting ratio, and the text size and weight, against
-  EV-A11Y-001 (4.5:1) or EV-A11Y-002 (3:1 for large text). If the text sits
-  on an image or gradient, take a screenshot and mark the ratio "could not
-  check".
+- **Contrast**: the text colour, the background actually behind it, the
+  resulting ratio, and the text size and weight, against EV-A11Y-001
+  (4.5:1) or EV-A11Y-002 (3:1 for large text). Computed colours alone
+  mislead when the text colour or any background behind it is
+  semi-transparent, or an ancestor has opacity below 1: blend each layer
+  over the one beneath it, from the first opaque backdrop upwards, and use
+  the blended colours. When the text sits on a gradient, image or video,
+  sample the rendered pixels from a screenshot next to the glyphs and use
+  the worst-case pixel. If neither is possible, mark that ratio "Could not
+  check"; never estimate it by eye.
 - **Focus indicator**: after each Tab press, which element has focus and
   whether its outline, border or shadow visibly differs from its unfocused
   state. Back it with an element screenshot.
 - **Touch emulation**: on each touch viewport, whether the "pointer:
-  coarse" media query matches. Record the result.
+  coarse" media query matches, checked in the page before measuring.
+  Record the result; `browser-drivers.md` says how to get a context where
+  it does.
 - **Broken images**: images that finished loading with a natural width of
   zero.
 
 ## 6. Evidence discipline
 
-- Take a full-page screenshot of every page at every viewport, plus a
-  cropped or element screenshot for each finding.
-- View every screenshot before judging it. A screenshot you have not
-  looked at proves nothing.
+- Take a viewport-sized screenshot of every page at every viewport, plus a
+  cropped or element screenshot for each finding. Take a full-page
+  screenshot only where a finding needs the whole page (usually on a
+  phone viewport, for content far below the fold).
+- Measurements run at every viewport; viewing does not have to. View a
+  representative sample per page (at least the narrowest phone, a tablet
+  and a desktop viewport, plus any viewport where a measurement or console
+  line flagged something) and every screenshot behind a finding.
+- Never judge a screenshot you have not viewed; it proves nothing. Say in
+  the Coverage line which viewports were viewed and which were measured
+  only.
 - Every finding needs an artefact: a screenshot path, a measured value or a
   console or network line.
 - Reproduce a finding once before calling it Confirmed. If it does not
@@ -158,6 +206,20 @@ Describe each value you report with the number and its unit.
   apply. If "pointer: coarse" does not match on a touch viewport and the app
   uses pointer media queries, its target-size results at that viewport are
   "could not check".
+- Under mobile emulation, a Playwright tap or click can fail claiming that
+  another element "intercepts pointer events" when nothing covers the
+  target. As with animations, confirm before reporting: scroll the target
+  into view, let motion settle, and ask the page which element is at the
+  target's centre point (`document.elementFromPoint`). If that is the
+  target or something inside it, the message is a driver artefact; activate
+  the target another way (keyboard, or a click dispatched on the element)
+  and do not report an overlap. Only if another element is on top is it an
+  overlap finding, backed by a screenshot.
+- Third-party sign-in prompts (for example Google One Tap) behave
+  differently in a headless browser with no signed-in account: they may
+  not show, or may redirect without feedback. Report the user-visible
+  effect as Suspected and note it as a likely test artefact, unless you
+  reproduced it in an ordinary signed-out browser context.
 
 ## 8. Subagent contract
 
@@ -167,7 +229,9 @@ read. Tell it to stay headless, obey section 2, and report only.
 
 For each page and viewport it returns:
 
-- screenshot paths (absolute);
+- the viewport check values (inner width, device pixel ratio, "pointer:
+  coarse");
+- screenshot paths (absolute), marking which ones it viewed;
 - the measurements it took, with values;
 - console and network lines worth reporting;
 - candidate findings, each with lens, proposed severity, evidence and a
@@ -175,11 +239,14 @@ For each page and viewport it returns:
 - what it could not check, and why.
 
 It ends by confirming it closed its browser and left no process running.
-The main session owns final severity, citations and the verdict.
+The session that delegated owns final severity, citations and the verdict.
 
-## 9. Inline fallback
+## 9. Inline driving
 
-Without a subagent tool, the main session follows the same steps itself.
-The default matrix shrinks to three viewports (390x844, 768x1024 and
-1280x800) unless the user asks for all of them; say so in the report's
-Coverage line.
+When you are already running as a subagent, have no subagent tool, or
+cannot delegate for another reason, drive the browser yourself with the
+same steps, the same scope and the requested viewport matrix (the default
+matrix if none was named). Do not shrink the matrix, the pages or the
+journeys on your own. If you must shrink (for example the run cannot
+finish otherwise), say what you dropped and why under "Could not check"
+and in the Coverage line; the verdict rules on coverage still apply.
