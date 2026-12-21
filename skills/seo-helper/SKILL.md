@@ -42,12 +42,13 @@ mode clear, ask which mode is wanted before proceeding.
    - `evidence/seo/on-page.md` (EV-SEO-001..005)
    - `evidence/seo/technical.md` (EV-SEO-006..010)
    - `evidence/conversion/landing.md` (EV-CONV-001..007)
-   - `evidence/layout/hierarchy.md` (EV-LAYOUT-001..003)
+   - `evidence/layout/hierarchy.md` (EV-LAYOUT-001..003, 013)
    - `evidence/layout/typography.md` (EV-LAYOUT-007..009)
    - `evidence/layout/scanning.md` (EV-LAYOUT-010..012)
-   Also read `evidence/layout/spacing.md` (EV-LAYOUT-004..006) and
+   Also read `evidence/layout/spacing.md` (EV-LAYOUT-004..006, 014..015) and
    `evidence/ux-heuristics/heuristics.md` (EV-HEUR-001..010) when reviewing
-   a whole page.
+   a whole page. If the page has a form, hero imagery or navigation,
+   also open the matching files INDEX.md lists for them.
 3. Examine the page systematically against each claim you read: title and
    meta description presence and quality, heading outline, semantic landmark
    use, image alt text, mobile-readiness signals visible in code, value
