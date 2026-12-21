@@ -1,0 +1,145 @@
+<!-- deliberately bad responsive fixture for design-review hands-on mode; not production code. Script-free. Expected findings are listed in tests/CHECKLIST.md. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acme Notes — Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      color: #222;
+      background: #fff;
+    }
+
+    /* Removed focus outline on every element — violates EV-A11Y-005 */
+    *:focus {
+      outline: none;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    /* 20px icon links packed together with no spacing — violates EV-A11Y-009, EV-A11Y-011 */
+    .icons a {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      line-height: 20px;
+      font-size: 14px;
+      text-align: center;
+      text-decoration: none;
+      color: #222;
+      background: #eee;
+    }
+
+    main {
+      padding: 16px;
+    }
+
+    /* Heading with an absolutely positioned badge sitting on top of its text — overlap */
+    .title-wrap {
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: 4px;
+      left: 40px;
+      padding: 4px 10px;
+      background: #d33;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* Fixed 600px wide element — horizontal overflow at 360px */
+    .wide-table {
+      width: 600px;
+      border: 1px solid #ccc;
+      padding: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Fixed height with hidden overflow — clips the text */
+    .card {
+      height: 40px;
+      overflow: hidden;
+      border: 1px solid #ccc;
+      padding: 8px;
+      margin-bottom: 16px;
+      max-width: 320px;
+    }
+
+    /* Low-contrast text: #c8c8c8 on white — violates EV-A11Y-001 */
+    .hint {
+      color: #c8c8c8;
+      font-size: 14px;
+    }
+
+    /* Infinite animation with no reduced-motion alternative */
+    .spinner {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      border: 3px solid #ccc;
+      border-top-color: #333;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Packed 20px icon links: undersized targets with no spacing -->
+  <header>
+    <strong>Acme Notes</strong>
+    <nav class="icons" aria-label="Quick actions">
+      <a href="#" aria-label="Search">S</a><a href="#" aria-label="Notifications">N</a><a href="#" aria-label="Settings">G</a><a href="#" aria-label="Help">?</a><a href="#" aria-label="Account">A</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Badge positioned over the heading text -->
+    <div class="title-wrap">
+      <h1>Your notes this week</h1>
+      <span class="badge">3 new</span>
+    </div>
+
+    <!-- Fixed-width block wider than a 360px viewport -->
+    <div class="wide-table">
+      Monday: 4 notes · Tuesday: 2 notes · Wednesday: 6 notes · Thursday: 1 note · Friday: 3 notes
+    </div>
+
+    <!-- Text clipped by a fixed height -->
+    <div class="card">
+      Weekly summary: you wrote sixteen notes, shared four with your team, and archived nine older notes that had not been opened in a month.
+    </div>
+
+    <!-- Low-contrast hint text -->
+    <p class="hint">Tip: notes you do not open for thirty days are archived automatically.</p>
+
+    <!-- Button that does nothing (no form, no handler) and a link to "#" -->
+    <button type="button">Export notes</button>
+    <a href="#">View all notes</a>
+
+    <!-- Image whose source does not exist -->
+    <p><img src="missing-chart.png" alt="Notes per day this week" width="300" height="150"></p>
+
+    <!-- Endless animation -->
+    <p><span class="spinner" role="img" aria-label="Syncing"></span> Syncing</p>
+  </main>
+
+</body>
+</html>

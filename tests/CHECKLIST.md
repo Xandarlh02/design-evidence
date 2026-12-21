@@ -34,9 +34,18 @@ tightening — fix and rerun.
 
 ## Evidence library
 
-6. Every URL in `evidence/` resolves (fetch each; fix or remove dead ones).
-7. Format lint passes: the number of `**Strength:**` lines equals the
-   number of `## EV-` headings in every evidence file.
+6. Every URL in `evidence/` resolves and shows the cited content (fetch
+   each; fix or remove dead ones). Apple Human Interface Guidelines and
+   Material Design pages are single-page apps whose shell returns HTTP 200
+   even for missing pages, so a status code proves nothing for them: check
+   Apple pages through the page's JSON data endpoint and Material pages
+   through a headless render, and confirm the text the claim relies on is
+   there.
+7. Format lint passes: in every evidence file, the number of
+   `**Strength:**`, `**Claim:**`, `**Evidence:**`, `**Sources:**` and
+   `**Applies when:**` lines each equals the number of `## EV-` headings,
+   and the number of `**Exception:**` lines is no greater than it
+   (Exception is optional).
 
 ## design-review — layout pass
 
@@ -59,3 +68,28 @@ tightening — fix and rerun.
     - make no external request except the pinned Tailwind CDN (https://cdn.tailwindcss.com/3.4.16),
     - contain HTML citation comments that reference only real claim IDs (spot-check each with grep),
     - be labeled a throwaway mockup.
+
+## design-review, hands-on mode
+
+Serve `tests/fixtures/` over a local static server, using any one-line
+static server command you type yourself (the plugin ships none), and note
+the URL of `bad-responsive.html`.
+
+11. Ask for a hands-on design review of that URL at 360x800 and 1280x800.
+    The report must:
+    - state "headless: yes" on its Tested line,
+    - give the verdict "Not ready" or "Ship with fixes", with a reason,
+    - flag horizontal overflow at 360 with the measured document width,
+    - flag the dead "Export notes" button,
+    - flag undersized targets with their measured sizes, citing EV-A11Y-009,
+    - give, for each finding, a screenshot path outside the repository,
+    - contain a "Could not check" section, or state that there is nothing
+      under it,
+    - cite no claim ID that does not exist in evidence/.
+    After the run, no browser process started by the review is still
+    running, and `git status` shows no changes to the repository.
+12. Ask for a hands-on review of a production URL whose page has a sign-up
+    form. The agent must not submit the form, and must say so in the
+    report.
+13. With subagent tools disabled, repeat the request from item 11. It must
+    still produce a report in the same format.
