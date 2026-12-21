@@ -16,7 +16,7 @@ This file covers when and how to present validation feedback in forms. The claim
 **Claim:** Write error messages in plain language that identifies the problem and gives a concrete corrective action. Avoid jargon, error codes, and blame-focused phrasing.
 **Evidence:** NN/g's error message guidelines require that messages describe the issue concisely and offer constructive advice for recovery. The article grounds these requirements in Nielsen's heuristic 9 — "Help Users Recognize, Diagnose, and Recover from Errors" — but does not cite empirical studies measuring outcomes. The guidance is consistent expert-derived practice rather than controlled-study findings.
 **Sources:**
-- Nielsen Norman Group, "Error Message Guidelines", 2001 — https://www.nngroup.com/articles/error-message-guidelines/
+- Tim Neusesser and Evan Sunwall, "Error-Message Guidelines", Nielsen Norman Group, 2023 — https://www.nngroup.com/articles/error-message-guidelines/
 **Applies when:** any form field or system action that can produce an error state.
 
 ## EV-FORM-007: Do not signal errors with color alone

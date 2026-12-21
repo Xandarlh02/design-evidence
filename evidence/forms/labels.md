@@ -18,6 +18,7 @@ This file covers how to position and display field labels in forms. The claims a
 **Sources:**
 - Nielsen Norman Group, "Placeholders in Form Fields Are Harmful", 2014 — https://www.nngroup.com/articles/form-design-placeholders/
 **Applies when:** all form fields regardless of length or context.
+**Exception:** A single search field may use hint text that names what is searched as its visible cue, provided the hint is also the field's accessible name; Apple and Material both use this pattern (see EV-SEARCH-003).
 
 ## EV-FORM-003: Keep labels visible at all times
 **Strength:** convention
