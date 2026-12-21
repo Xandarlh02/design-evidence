@@ -122,15 +122,18 @@ Apply every lens to every agreed page.
 Describe each value you report with the number and its unit.
 
 - **Viewport check, first, at every viewport**: read the page's inner
-  width and height, its device pixel ratio and the visual viewport scale,
-  and compare them with the requested viewport and the scale factor you set
-  (1 if none). Browser profiles can carry a page zoom (a profile zoomed to
-  90% renders a 1280 px window as about 1422 CSS px). If the inner width
+  width and height, its device pixel ratio and the visual viewport scale.
+  The inner size must equal the requested viewport, the device pixel ratio
+  must equal the scale factor you set (1 if none), and the visual viewport
+  scale must be 1. Browser profiles can carry a page zoom (a profile zoomed
+  to 90% renders a 1280 px window as about 1422 CSS px). If the inner width
   differs from the requested width, do not measure yet: fix it (a fresh
   browser context with the viewport set explicitly, see
   `browser-drivers.md`, or reset the zoom) and check again. If it cannot be
   fixed, record the actual CSS width and list that viewport under "Could
-  not check".
+  not check". One case is the page's fault, not the driver's: in a mobile
+  context, a page with no viewport meta tag is laid out about 980 px wide.
+  Report that as a finding and measure as rendered.
 - **Target size**: the rendered bounding box (width and height in CSS px)
   of each visible interactive element, compared with 24 by 24
   (EV-A11Y-009). Platform sizes of 44pt and 48dp (EV-A11Y-010) are
@@ -178,9 +181,10 @@ Describe each value you report with the number and its unit.
   screenshot only where a finding needs the whole page (usually on a
   phone viewport, for content far below the fold).
 - Measurements run at every viewport; viewing does not have to. View a
-  representative sample per page (at least the narrowest phone, a tablet
-  and a desktop viewport, plus any viewport where a measurement or console
-  line flagged something) and every screenshot behind a finding.
+  representative sample per page (of the agreed viewports, at least the
+  narrowest phone, a tablet and a desktop one, plus any viewport where a
+  measurement or console line flagged something) and every screenshot
+  behind a finding.
 - Never judge a screenshot you have not viewed; it proves nothing. Say in
   the Coverage line which viewports were viewed and which were measured
   only.
@@ -218,8 +222,8 @@ Describe each value you report with the number and its unit.
 - Third-party sign-in prompts (for example Google One Tap) behave
   differently in a headless browser with no signed-in account: they may
   not show, or may redirect without feedback. Report the user-visible
-  effect as Suspected and note it as a likely test artefact, unless you
-  reproduced it in an ordinary signed-out browser context.
+  effect as Suspected and note it as a likely test artefact; a headless
+  run cannot confirm it.
 
 ## 8. Subagent contract
 
