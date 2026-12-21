@@ -1,6 +1,6 @@
 # Layout evidence: spacing and grouping
 
-This file covers how proximity, whitespace, and a consistent spacing scale structure a layout so users can scan and act efficiently. The claims address grouping related elements through proximity, using whitespace rather than heavy dividers to separate content, and maintaining a single spacing scale across components. All claims are drawn from NN/g published guidelines and the GOV.UK Design System; none have been measured in controlled studies, so the honest strength label is `convention`.
+This file covers how proximity, whitespace, and a consistent spacing scale structure a layout so users can scan and act efficiently. The claims address grouping related elements through proximity, using whitespace rather than heavy dividers to separate content, and maintaining a single spacing scale across components. EV-LAYOUT-004 to EV-LAYOUT-006 are drawn from NN/g published guidelines and the GOV.UK Design System; none have been measured in controlled studies, so the honest strength label is `convention`. EV-LAYOUT-014 and EV-LAYOUT-015 add Material Design 3 and Apple Human Interface Guidelines spacing guidance, labelled `standard` because they rest on platform guidelines.
 
 ## EV-LAYOUT-004: Group related elements with proximity
 **Strength:** convention
@@ -26,3 +26,24 @@ This file covers how proximity, whitespace, and a consistent spacing scale struc
 **Sources:**
 - GOV.UK Design System, "Spacing" — https://design-system.service.gov.uk/styles/spacing/
 **Applies when:** any multi-component UI.
+
+## EV-LAYOUT-014: Material spaces layouts on an 8dp scale and applies spacing as container padding and gaps, not child margins
+**Strength:** standard
+**Claim:** When following Material, take margins, padding and gaps from the 8dp-based spacing tokens (with a few smaller nested values such as 2, 4 and 6dp) instead of ad-hoc numbers, and define padding and gaps on the parent container rather than margins on each child. This is a platform instance of the single spacing scale in EV-LAYOUT-006.
+**Evidence:** Material 3's Spacing overview says "The spacing system is measured on an 8dp scale, where space100 = 8dp", that spacing has three categories (padding, gaps and margins), and advises using padding and gaps before margins: define them on the parent container and avoid margins on child elements, which are usually not uniform and need more tokens. The tokens page lists system values from 0dp to 72dp, says the main units are multiples of 8dp, and that nested units such as 2dp, 4dp, 6dp and 10dp are also used; custom tokens should follow the multiplier pattern, for example space225 = 18dp. Material notes the spacing tokens are currently only implemented in Jetpack Compose.
+**Sources:**
+- Material Design 3, "Spacing: Overview" — https://m3.material.io/styles/spacing/overview
+- Material Design 3, "Spacing: Tokens" — https://m3.material.io/styles/spacing/tokens
+- Material Design 3, "Spacing: Applying spacing" — https://m3.material.io/styles/spacing/applying-spacing
+**Applies when:** Android and web interfaces built on Material, or any design system choosing a base spacing unit.
+
+## EV-LAYOUT-015: Let layouts grow with enlarged text: keep spacing, let rows grow and stack side-by-side items
+**Strength:** standard
+**Claim:** Design layouts to accommodate text enlarged to at least 200%: keep the same spacing, let rows and containers grow taller rather than cropping text, and stack horizontally adjacent items vertically when there is no longer room.
+**Evidence:** Apple's Layout guidance says apps that do not respond to Dynamic Type can be difficult or impossible to use, and that horizontally adjacent views may need to stack vertically and table rows may need to grow so text is not cropped or overlapping. Apple's Accessibility guidance says to give people the option to enlarge text "by at least 200 percent (or 140 percent in watchOS apps)". Material 3's Applying spacing guidance says "When text is scaled up to 200%, the same spacing should be preserved by default." The WCAG 2.2 Reflow Understanding document notes it should be possible to enlarge all text to at least 200% (SC 1.4.4 Resize Text) while also meeting Reflow (see EV-RESP-016). Restacking and column changes at large text sizes are EV-TYPE-013, and which parts of a layout scale are EV-TYPE-011.
+**Sources:**
+- Apple, "Human Interface Guidelines: Layout", Adaptability — https://developer.apple.com/design/human-interface-guidelines/layout
+- Apple, "Human Interface Guidelines: Accessibility", Vision — https://developer.apple.com/design/human-interface-guidelines/accessibility
+- Material Design 3, "Spacing: Applying spacing" — https://m3.material.io/styles/spacing/applying-spacing
+- W3C, "Understanding SC 1.4.10: Reflow", WCAG 2.2, Overlap with other success criteria — https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+**Applies when:** any layout containing text that users can resize through system text size, Dynamic Type or browser zoom: Apple platforms, Android and web.
