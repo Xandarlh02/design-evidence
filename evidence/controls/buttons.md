@@ -23,7 +23,7 @@ This file covers how buttons signal importance and behaviour: emphasis levels, h
 - Material Design 3, "Button groups: Guidelines" — https://m3.material.io/components/button-groups/guidelines
 **Applies when:** two or more buttons placed side by side as a set of choices. Apple's rule applies to apps on Apple platforms; Material's to Android and web per Material.
 
-## EV-CTRL-003: Label buttons with a short verb phrase that is never truncated
+## EV-CTRL-003: Label buttons with a short verb phrase and keep the whole label visible
 **Strength:** standard
 **Claim:** Write button labels as a few words, preferably starting with a verb, that say what the button does, and keep the whole label visible. Capitalisation follows the platform (Apple title case, Material sentence case); that disagreement is recorded in EV-WRITE-001.
 **Evidence:** Apple's Buttons page says to "write a few words that succinctly describe what the button does" and, "Using title-style capitalization, consider starting the label with a verb", giving “Add to Cart” as the example. Material's Buttons guidelines say label text "should be very brief, ideally 1–3 words" and "Don't truncate or wrap label text." Material's button accessibility page adds that on Android a label should fit "within two lines after the text size is increased to 200%". EV-FORM-014 covers making the wording specific to the outcome, and EV-OVERLAY-005 the labels of dialog buttons.
@@ -82,7 +82,7 @@ This file covers how buttons signal importance and behaviour: emphasis levels, h
 
 ## EV-CTRL-008: Give every button a pressed state and show progress in it when the action takes time
 **Strength:** standard
-**Claim:** Custom buttons need a visible pressed state so people know their input registered. When an action does not complete instantly, show progress in or near the button, ideally with a label that names what is happening, and guard against the same request being sent twice.
+**Claim:** Custom buttons need a visible pressed state so people know their input registered. When an action does not complete instantly, show progress in or near the button, ideally with a label that names what is happening, and, where people are found to send the same request twice, ignore the second click.
 **Evidence:** Apple: "Always include a press state for a custom button. Without a press state, a button can feel unresponsive"; on iOS and iPadOS a button can show an activity indicator, and a label such as “Checkout” could change to “Checking out…” while it is visible. Material's states guidance says a pressed state "applies to all interactive components" and that pressed states "should be high-emphasis." GOV.UK reports that users double-click because of slow feedback, habit or tremors, which can send information twice, and advises telling users what is happening on slow connections, "for example, by showing a loading spinner", before enabling its prevent-double-click option.
 **Sources:**
 - Apple, "Human Interface Guidelines: Buttons" — https://developer.apple.com/design/human-interface-guidelines/buttons

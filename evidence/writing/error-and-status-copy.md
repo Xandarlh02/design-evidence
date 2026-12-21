@@ -37,7 +37,7 @@ This file covers the wording of messages people meet when something goes wrong, 
 
 ## EV-WRITE-012: Keep notification copy within Material's character budgets, and leave out jokes and negative emoji
 **Strength:** standard
-**Claim:** Material: keep the title under 29 characters, the collapsed body under 40 and the expanded body under 80, with one or two buttons of one or two words. Allow for dynamic text that can push a title past its limit once translated, and do not use jokes or emoji that accentuate bad news. What to put first, leaving out the app name and naming the day are EV-OVERLAY-026.
+**Claim:** Material: keep the title under 29 characters, the collapsed body under 40 and the expanded body under 80, with one or two buttons of one or two words. Avoid dynamic text in titles, because it often breaks the limit once translated, and do not use jokes or emoji that accentuate bad news. What to put first, leaving out the app name and naming the day are EV-OVERLAY-026.
 **Evidence:** Material: suggested limits "Title: <29 chars", "Collapsed body: <40 chars", "Expanded body: <80 chars" and "Button: 1-2 buttons (1-2 words each)"; "Don't waste characters on app names, niceties, or unimportant information". It adds "Jokes aren't appropriate for notifications" and "don't use emoji to accentuate bad news". Dynamic text (words that change with the user or context) in titles "often breaks character limits, especially in headlines when translated".
 **Sources:**
 - Material Design 3, "Content design: Notifications" — https://m3.material.io/foundations/content-design/notifications

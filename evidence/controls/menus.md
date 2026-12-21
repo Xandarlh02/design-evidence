@@ -4,7 +4,7 @@ This file covers menus and the buttons that open them: menu item labels, orderin
 
 ## EV-CTRL-019: Write menu items as short verb labels, add an ellipsis when more input follows, and give icons to all items in a group or none
 **Strength:** standard
-**Claim:** Label each menu item that performs an action with a concise verb or verb phrase, drop articles, and append an ellipsis when choosing the item opens a view that asks for more input. Use icons only where they clearly represent the item, and apply them to every item in a group or to none. For an on/off item, either switch the label (Show Map / Hide Map) or show a checkmark.
+**Claim:** Label each menu item that performs an action with a concise verb or verb phrase, drop articles, and, on Apple platforms, append an ellipsis when choosing the item opens a view that asks for more input; Material says the opposite and omits ellipses from menu items that open a dialog (EV-WRITE-006). Use icons only where they clearly represent the item, and apply them to every item in a group or to none. For an on/off item, either switch the label (Show Map / Hide Map) or show a checkmark.
 **Evidence:** Apple's Menus page: "label a menu item that initiates an action using a verb or verb phrase"; "Remove articles like a, an, and the from menu-item labels to save space"; an ellipsis "signals that people need to input information or make additional choices"; "Don’t display an icon if you can’t find one that clearly represents the menu item"; and "provide icons for all menu items in a group, or none of them." For toggled items Apple suggests a changeable label such as Show Map and Hide Map, a verb where the state wording is ambiguous, or a checkmark for attributes in effect. Material's menu accessibility page says the accessible name "should be the same as the menu item text", with the icon marked decorative when the item also has text.
 **Sources:**
 - Apple, "Human Interface Guidelines: Menus" — https://developer.apple.com/design/human-interface-guidelines/menus
@@ -78,7 +78,7 @@ This file covers menus and the buttons that open them: menu item labels, orderin
 - Apple, "Human Interface Guidelines: Context menus" — https://developer.apple.com/design/human-interface-guidelines/context-menus
 **Applies when:** iOS, iPadOS and visionOS menus and context menus that include destructive commands; the same pattern is a reasonable reading for other platforms but the cited guidance is Apple's.
 
-## EV-CTRL-026: In Material, a split button's menu half must say it offers more options and report whether it is open
+## EV-CTRL-026: In Material, a split button's menu half should say it offers more options and report whether it is open
 **Strength:** standard
 **Claim:** Use a split button to pair one main action with a menu of related alternatives. Keep the leading label to one or two words, keep the standard expand/collapse icon on the trailing button, give that trailing button an accessible name such as "More watch options" plus an expanded or collapsed state, give each half its own 48x48dp target, and open the menu aligned with the trailing button.
 **Evidence:** Material's split-button guidelines: the leading button "should be brief, just one or two words"; the trailing button "should always have the expand and collapse icon"; and the menu should align with the trailing button and sit "4dp from the split button." Its accessibility page says "Each button in the split button needs a minimum target area of 48x48dp", the trailing button "should have an extra state or similar label indicating that the menu is expanded or collapsed", and, if the main button says "Watch later", the secondary should be "something like "More watch options."" Apple's nearest equivalent is the pull-down button, for example an Add button whose menu specifies what to add (EV-CTRL-024).
@@ -96,4 +96,4 @@ This file covers menus and the buttons that open them: menu item labels, orderin
 - Material Design 3, "Menus: Accessibility" — https://m3.material.io/components/menus/accessibility
 - Material Design 3, "Menus: Guidelines" — https://m3.material.io/components/menus/guidelines
 - Nielsen Norman Group, Angie Li, "Dropdowns: Design Guidelines", 2017 — https://www.nngroup.com/articles/drop-down-menus/
-**Applies when:** custom menus and dropdowns on Android and web; native platform menus provide this behaviour already.
+**Applies when:** custom menus and dropdowns on Android and web, per Material.
