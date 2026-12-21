@@ -14,7 +14,7 @@ This file covers the platform type systems: default and minimum text sizes, sema
 
 ## EV-TYPE-002: Build hierarchy from the platform's named text styles and use only the ones you need
 **Strength:** standard
-**Claim:** Assign each piece of text a semantic style instead of picking sizes ad hoc: Apple's text styles (Large Title down to Caption 2) or Material's five roles (display, headline, title, body, label), each in large, medium and small. Both systems expect a product to use a subset, with clearly different sizes between the levels it keeps.
+**Claim:** Assign each piece of text a semantic style instead of picking sizes ad hoc: Apple's text styles (Large Title down to Caption 2) or Material's five roles (display, headline, title, body, label), each in large, medium and small. Material expects a product to use a subset of its styles, with clearly different sizes between the levels it keeps.
 **Evidence:** Apple says "A text style specifies a combination of font weight, point size, and leading values for each text size", that text styles "form a typographic hierarchy", and that they "allow text to scale proportionately when people change the system's text size"; its iOS default table runs from Large Title (34 pt) to Caption 2 (11 pt). Material organises styles into "five roles" that "are named to describe their purposes", where "Each role has three sizes: large, medium, and small", in a scale of "15 baseline and 15 emphasized" styles, and states "No single product will use all the styles." Material adds that sizes "should aim to provide impactful contrast between sizes by avoiding small differences." EV-LAYOUT-009 covers keeping the set of sizes small.
 **Sources:**
 - Apple, "Human Interface Guidelines: Typography", Using system fonts and Specifications — https://developer.apple.com/design/human-interface-guidelines/typography
@@ -50,11 +50,11 @@ This file covers the platform type systems: default and minimum text sizes, sema
 **Sources:**
 - Apple, "Human Interface Guidelines: Typography", Using custom fonts — https://developer.apple.com/design/human-interface-guidelines/typography
 - Apple, "Human Interface Guidelines: Text views" — https://developer.apple.com/design/human-interface-guidelines/text-views
-**Applies when:** iOS, iPadOS, tvOS, visionOS and watchOS apps that use a non-system font (Apple notes macOS does not support Dynamic Type).
+**Applies when:** Apple-platform apps that use a non-system font; the Dynamic Type part does not apply on macOS, which Apple notes does not support it.
 
 ## EV-TYPE-006: Plan for scripts your font lacks: define a fallback chain and let line height grow for taller scripts
 **Strength:** standard
-**Claim:** Material: when using a brand or variable font, define a fallback order that ends in a broad-coverage family, and let line height adapt to the script, because many scripts are taller than Latin. Components with fixed heights are where localised text breaks.
+**Claim:** Material: when using a variable font such as Roboto Flex, define a fallback order that ends in a broad-coverage family, and let line height adapt to the script, because many scripts are taller than Latin. Components with fixed heights are where localised text breaks.
 **Evidence:** Material defines font fallback as "when a similar font is used as a replacement when the current font doesn't support the text's characters", gives the order Roboto Flex, then Roboto, then the Noto Sans collection, and notes that Noto Sans "supports more than 150 scripts". Its language-height categories are Small (Cyrillic, Greek, Hebrew and Latin-based languages except Vietnamese), "Medium (~7% taller)" for most other languages, "Large (~30% taller): Burmese, Telugu" and "Extra large (~100% taller): Nastaliq". It warns that "Ignoring language height can lead to overlapping text and broken UI elements" and that "Components with fixed heights are built for small values and may not adapt by default."
 **Sources:**
 - Material Design 3, "Typography: Fonts", Fallback protection with variable fonts — https://m3.material.io/styles/typography/fonts

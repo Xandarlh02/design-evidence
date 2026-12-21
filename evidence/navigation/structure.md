@@ -83,8 +83,9 @@ This file covers how an information architecture is shaped and how people find t
 **Sources:**
 - Page Laubheimer, "Breadcrumbs: 11 Design Guidelines for Desktop and Mobile", Nielsen Norman Group, 2018 (last reviewed 2026) — https://www.nngroup.com/articles/breadcrumbs/
 - GOV.UK Design System, "Breadcrumbs" — https://design-system.service.gov.uk/components/breadcrumbs/
+- GOV.UK Design System, "Back link" — https://design-system.service.gov.uk/components/back-link/
 **Applies when:** websites and web apps with three or more levels of hierarchy, especially where people arrive on deep pages from search engines or external links.
-**Exception:** GOV.UK says never to combine breadcrumbs with a back link on the same page, and to consider whether a page with a sidebar needs breadcrumbs at all.
+**Exception:** GOV.UK's Back link page says never to use a back link together with breadcrumbs, and its Breadcrumbs page says to consider whether a page with a sidebar needs breadcrumbs at all.
 
 ## EV-NAV-009: Mark up breadcrumbs as a labelled navigation landmark
 **Strength:** convention
@@ -119,7 +120,7 @@ This file covers how an information architecture is shaped and how people find t
 ## EV-NAV-012: Show list and detail side by side only in wide (regular) windows, and mark the selected item in the list
 **Strength:** standard
 **Claim:** For parent-child content (inbox and message, catalogue and item), show list and detail in two panes only on wide windows, with the selected item highlighted in the list, and one pane at a time on narrow windows, where Back returns from detail to list. Make it easy to move between the panes at every width. Pane counts per breakpoint are EV-RESP-003, and keeping the selection, view and scroll position when the window resizes is EV-RESP-008.
-**Evidence:** Material 3's list-detail layout uses 1 pane for compact windows (0-599 dp), 1 (recommended) or 2 panes for medium (600-839 dp), and 2 panes from expanded (840+ dp) upwards. It shows a selected state in the list only in two-pane layouts and shows the back button in the detail view only for single-pane layouts (EV-NAV-010); its resize rules (return to the previously shown view, "Consistency is key", and retain scroll position) are recorded in EV-RESP-008. Apple says to "Prefer using a split view in a regular — not a compact — environment" because multiple panes on an iPhone in portrait become hard to read and use, and on iPad to make sure people can move between panes logically at narrow, compact and intermediate widths.
+**Evidence:** Material 3's list-detail layout uses 1 pane for compact windows (0-599 dp), 1 (recommended) or 2 panes for medium (600-839 dp), and 2 panes from expanded (840+ dp) upwards. It shows a selected state in the list only in two-pane layouts and shows the back button in the detail view only for single-pane layouts (EV-NAV-010); its resize rules (return to the previously shown view, "Consistency is key") are recorded in EV-RESP-008, and it says detail views keep their scroll position when navigating to other items. Apple says to "Prefer using a split view in a regular — not a compact — environment" because multiple panes on an iPhone in portrait become hard to read and use, and on iPad to make sure people can move between panes logically at narrow, compact and intermediate widths.
 **Sources:**
 - Material Design 3, "Canonical layout examples – List-detail" — https://m3.material.io/foundations/layout/canonical-examples/list-detail
 - Apple, "Split views", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/split-views

@@ -4,7 +4,7 @@ This file covers interface icons and app icons: visible labels, recognisable and
 
 ## EV-ICON-001: Pair icons with a visible text label
 **Strength:** standard
-**Claim:** Show a text label next to icons, always visible and not revealed on hover, and treat labels as mandatory for complex or essential icons drawn small. Omit labels only for the few icons whose meaning is unambiguous. Navigation destinations have their own label rules in EV-NAV-018.
+**Claim:** Show a text label next to icons, always visible and not revealed on hover, and, following Material, give complex or key-action icons a text label when they are drawn below 20dp. Omit labels only for the few icons whose meaning is unambiguous. Navigation destinations have their own label rules in EV-NAV-018.
 **Evidence:** Material 3 says to "Use caution if icons are displayed without labels", that navigation items must have labels for clarity and accessibility, and that complex icons and icons with a key action need a text label below 20dp. NN/g's "Icon Usability" says a label "must be present alongside an icon to clarify its meaning", that labels should be visible at all times, and that hover-revealed labels add interaction cost and fail on touch devices. NN/g reports that only a few icons (home, print, the magnifying glass for search) are widely recognised, and that in one usability study a clock icon used for page history was never clicked by any participant. Where an icon must stand alone, it needs an accessible name that states the action and, on the web, a tooltip (EV-CTRL-005, EV-OVERLAY-024).
 **Sources:**
 - Material Design 3, "Icons: Applying icons", Accessibility and Localizing icons — https://m3.material.io/styles/icons/applying-icons
@@ -55,7 +55,7 @@ This file covers interface icons and app icons: visible labels, recognisable and
 
 ## EV-ICON-006: Draw icons on a standard grid and give them a larger hit area
 **Strength:** standard
-**Claim:** Design interface icons as vectors on a fixed grid (Material: 24dp with a 20dp live area) and make the tappable area larger than the glyph (Material: 48dp around a 24dp icon). Use the larger optical sizes for prominent actions and the smaller one only in dense, pointer-driven layouts.
+**Claim:** Design interface icons as vectors on a fixed grid (Material: 24dp with a 20dp live area) and make the tappable area larger than the glyph (Material: 48dp around a 24dp icon). Use the larger optical sizes for prominent actions and the 20dp size mainly in desktop and dense layouts.
 **Evidence:** Material 3 displays standard icons at 24dp x 24dp, with additional optical sizes of 20dp (desktop and dense layouts), 40dp and 48dp, and keeps icon content in a 20dp x 20dp live area with 2dp of padding. It says 24dp symbols "should have a target size of 48dp by default", and that with mouse and keyboard a 20dp symbol can use a 40dp target. Apple's HIG asks for custom interface icons in a vector format such as PDF or SVG so the system can scale them for high-resolution displays. Target minimums are in EV-A11Y-009 and EV-A11Y-010.
 **Sources:**
 - Material Design 3, "Icons: Designing icons", Icon sizes and layout — https://m3.material.io/styles/icons/designing-icons
@@ -79,7 +79,7 @@ This file covers interface icons and app icons: visible labels, recognisable and
 **Evidence:** The WCAG 2.2 Understanding document for SC 1.4.11 says the term "graphical object" applies to stand-alone icons such as a print icon, that for single-colour icons the entire image is the graphical object, and that only the parts needed to understand the graphic must contrast. Its examples include a white phone icon on an orange circle, which passes at more than 3:1 regardless of what lies behind the circle, and a magnet whose light tips must contrast with its red body, or it reads as a horseshoe. Apple's Accessibility page asks for enough contrast between "foreground text and icons and background colors". Its SF Symbols page offers monochrome, hierarchical, palette and multicolour rendering, and says to confirm each mode works in every context, because size and background contrast affect how well people can make out the symbol's details. This applies the 3:1 rule in EV-A11Y-003 to icon drawing.
 **Sources:**
 - W3C, "Understanding SC 1.4.11: Non-text Contrast", WCAG 2.2, Graphical Objects — https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
-- Apple, "Accessibility", Human Interface Guidelines, Color and effects — https://developer.apple.com/design/human-interface-guidelines/accessibility
+- Apple, "Accessibility", Human Interface Guidelines, Vision — https://developer.apple.com/design/human-interface-guidelines/accessibility
 - Apple, "SF Symbols", Human Interface Guidelines, Rendering modes — https://developer.apple.com/design/human-interface-guidelines/sf-symbols
 **Applies when:** icons on coloured buttons, badges and chips, multi-colour or layered symbols, and status icons without text, on web and native.
 
@@ -95,8 +95,8 @@ This file covers interface icons and app icons: visible labels, recognisable and
 
 ## EV-ICON-010: Keep app icons simple and consistent across appearance variants
 **Strength:** standard
-**Claim:** Build the app icon around one simple idea with few shapes on a plain background, avoid words, photos and pure black backgrounds, and keep the same core features in the default, dark, clear and tinted variants.
+**Claim:** Build the app icon around one simple idea with few shapes on a plain background, avoid words and photos (and, on watchOS, a black background), and keep the same core features in the default, dark, clear and tinted variants.
 **Evidence:** Apple's App icons page says "Embrace simplicity in your icon design", warning that fine features look busy with system effects and are hard to discern at smaller sizes. It says text in icons does not support accessibility or localisation and is often too small to read, recommends "Prefer illustrations to photos", and advises lightening a black background so the icon does not blend into the display. It asks for the same core visual features across default, dark, clear and tinted appearances so people can still find the app, and lists a 1024x1024 px layout size for iOS, iPadOS and macOS icons.
 **Sources:**
 - Apple, "App icons", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/app-icons
-**Applies when:** iOS, iPadOS and macOS app icons; Material 3 snapshots used here contain no app-icon guidance.
+**Applies when:** iOS, iPadOS, macOS and watchOS app icons; Material 3 snapshots used here contain no app-icon guidance.

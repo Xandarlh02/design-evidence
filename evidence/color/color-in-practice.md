@@ -47,7 +47,7 @@ This file covers how to apply colour once contrast minimums are met: choosing co
 **Claim:** When two colours must be told apart (status, chart series, valid and invalid), make them differ clearly in lightness as well as hue, and add a shape, icon or label whenever the user must recognise which specific colour is shown. Avoid relying on red-green or blue-orange hue differences.
 **Evidence:** Apple's accessibility guidance notes that people who are colour blind "may have particular difficulty with pairings such as red-green and blue-orange", and recommends distinct shapes or icons in addition to colour, plus letting people customise colour schemes such as chart colours. The WCAG 2.2 Understanding document for SC 1.4.1 counts a lightness difference giving a contrast ratio of 3:1 or greater as an additional visual distinction, but states that if the user must identify a particular colour, such as a green valid outline against a red invalid one, an extra indicator is needed regardless of contrast. This refines, and does not replace, the colour-only rule in EV-A11Y-004.
 **Sources:**
-- Apple, "Accessibility", Human Interface Guidelines, Color and effects — https://developer.apple.com/design/human-interface-guidelines/accessibility
+- Apple, "Accessibility", Human Interface Guidelines, Vision — https://developer.apple.com/design/human-interface-guidelines/accessibility
 - W3C, "Understanding SC 1.4.1: Use of Color", WCAG 2.2 — https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
 **Applies when:** status colours, data visualisation, validation states, rating or availability badges, on web and native.
 
@@ -73,7 +73,7 @@ This file covers how to apply colour once contrast minimums are met: choosing co
 
 ## EV-COLOR-008: Derive colour from content only in bounded areas, and keep semantic colours fixed
 **Strength:** standard
-**Claim:** When colouring part of the interface from an image (album art, a poster, a photo), confine that colour to an area near its source, use no more than two colour sources on a screen, and keep error, success and other semantic colours static. Adjust nearby interface colours when artwork changes so the interface neither overpowers nor disappears.
+**Claim:** When colouring part of the interface from an image (album art, a poster, a photo), confine that colour to an area near its source, combine at most two colour schemes from different source types on a screen, and keep error, success and other semantic colours static. Adjust nearby interface colours when artwork changes so the interface neither overpowers nor disappears.
 **Evidence:** Material 3 recommends keeping the source of content-based colour visible on screen, avoiding content colour where the content itself is not visible, and limiting a screen "to two color schemes from different source types". It warns against replacing semantic colours, such as a red error or green positive action, with content-based colour, and its error roles stay static in every dynamic scheme while still adapting to light and dark themes; extra semantic colours such as success can be defined as static colours. Apple's HIG notes that variations in artwork sometimes warrant changes to nearby colours, citing Maps switching to a dark scheme in satellite mode.
 **Sources:**
 - Material Design 3, "Advanced customizations: Apply colors" — https://m3.material.io/styles/color/advanced/apply-colors

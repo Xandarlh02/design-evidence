@@ -15,7 +15,7 @@ This file covers in-product search and the controls that narrow results: where t
 
 ## EV-SEARCH-002: On phones, Apple puts search at the bottom when there is room; Material puts it at the top
 **Strength:** standard
-**Claim:** Apple and Material disagree on where search goes on a phone. Apple says to place search at the bottom of the screen (in a toolbar, or as a tab in the tab bar) when there is room, and at the top only when content at the bottom must not be covered. Material places the search bar at the top of the screen and opens focused search full-screen on compact windows. Follow the guideline for the platform being built.
+**Claim:** Apple and Material disagree on where search goes on a phone. Apple says to place search at the bottom of the screen (in a toolbar, or as a tab in the tab bar) when there is room, and at the top when content at the bottom must not be covered or there is no bottom toolbar. Material places the search bar at the top of the screen and opens focused search full-screen on compact windows. Follow the guideline for the platform being built.
 **Evidence:** Apple lists three iOS entry points (a tab in the tab bar, a toolbar at the bottom or top, or inline with content) and says "Place search at the bottom if there’s room", because bottom search stays easy to reach; it says to place search at the top "when itʼs important to defer to content at the bottom of the screen, or thereʼs no bottom toolbar." Material 3 says "A search bar is typically placed at the top of a screen to remain prominent and accessible", that search bars "should usually be placed at the top of the content", and that focused search uses a full-screen layout by default in compact windows and a docked layout in medium and expanded windows. Both allow search to be its own destination reached from the tab bar or navigation bar.
 **Sources:**
 - Apple, "Search fields", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/search-fields
@@ -32,6 +32,7 @@ This file covers in-product search and the controls that narrow results: where t
 - Apple, "Searching", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/searching
 - Material Design 3, "App bars – Guidelines" — https://m3.material.io/components/app-bars/guidelines
 - Material Design 3, "Search – Accessibility" — https://m3.material.io/components/search/accessibility
+- Material Design 3, "Search – Guidelines" — https://m3.material.io/components/search/guidelines
 - W3C, "Understanding Success Criterion 2.4.6: Headings and Labels", WCAG 2.2 — https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html
 **Applies when:** single search fields in apps and websites; for other form inputs follow EV-FORM-002 and EV-A11Y-013.
 

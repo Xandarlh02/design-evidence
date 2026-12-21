@@ -12,8 +12,9 @@ This file covers requests for access to protected data and device capabilities s
 - Google, "Permissions on Android", Android Developers — https://developer.android.com/guide/topics/permissions/overview
 - Google, "Notification runtime permission", Android Developers — https://developer.android.com/develop/ui/compose/notifications/notification-permission
 - Nielsen Norman Group, Maria Rosala, "3 Design Considerations for Effective Mobile-App Permission Requests", 2019 — https://www.nngroup.com/articles/permission-requests/
+- Apple, "Onboarding", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/onboarding
 **Applies when:** runtime permission requests in iOS, iPadOS, macOS and Android apps.
-**Exception:** Apple notes that an app needing protected data before it can function at all may integrate the request into onboarding, where it can show why the access is needed.
+**Exception:** Apple's Onboarding page notes that an app needing protected data before it can function at all may integrate the request into onboarding, where it can show why the access is needed.
 
 ## EV-ONBOARD-007: Explain why you need the permission, in terms of the person's benefit
 **Strength:** research-backed
@@ -27,7 +28,7 @@ This file covers requests for access to protected data and device capabilities s
 
 ## EV-ONBOARD-008: Apple and Android disagree on whether a pre-permission screen may offer a way out
 **Strength:** standard
-**Claim:** Both platforms allow a custom explanation screen before the system prompt, but they differ on its controls. Apple says it should have a single button, titled "Continue" or "Next" rather than "Allow", that opens the system alert, with no close or cancel option; Android says never to block the user and always to offer a way to cancel an educational rationale flow. Follow the platform you build for.
+**Claim:** Both platforms allow a custom explanation screen before the system prompt, but they differ on its controls. Apple says it should have a single button, titled "Continue" or "Next" rather than "Allow", that opens the system alert, with no close or cancel option (unless an extra action is needed to obtain legal consent); Android says never to block the user and always to offer a way to cancel an educational rationale flow. Follow the platform you build for.
 **Evidence:** Apple's privacy guidance says "Include only one button and make it clear that it opens the system alert", to use a term like "Continue" or "Next", and "don’t provide a way for people to leave the screen or window without viewing the system alert — like offering an option to close or cancel"; for tracking requests it lists prohibited designs such as offering incentives, imitating a request, or showing an image of the alert. Android's basic principles say "Don't block the user. Always provide the option to cancel an educational UI flow, such as a flow that explains the rationale for requesting permissions." NN/g separately warns against dark patterns that disguise a permission request as an informational dialogue with no direct way to decline.
 **Sources:**
 - Apple, "Privacy", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/privacy

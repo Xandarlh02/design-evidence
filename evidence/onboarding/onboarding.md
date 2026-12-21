@@ -24,7 +24,7 @@ This file covers the first-run experience: whether to build a tutorial at all, h
 
 ## EV-ONBOARD-003: Teach in context with short, targeted tips rather than an upfront tour
 **Strength:** standard
-**Claim:** Explain a feature near the relevant control at the moment it becomes useful, and use interactive practice only for genuinely novel interactions. Keep each tip to one or two sentences about a simple feature, show it only to people who have not used that feature, space tips out, and make them easy to dismiss.
+**Claim:** Explain a feature near the relevant control at the moment it becomes useful, and prefer interactive practice to passive instruction (Apple); NN/g reserves interactive walkthroughs for designs that are new or unfamiliar. Keep each tip to one or two sentences about a simple feature, show it only to people who have not used that feature, space tips out, and make them easy to dismiss.
 **Evidence:** Apple says "Teach through interactivity" and "Consider providing a collection of context-specific tips instead of a single onboarding flow", shown near the area they describe. Its offering-help guidance says help should be easy to dismiss, "If a feature requires more than three actions, it’s probably too complicated for a tip", tips should be "one or two sentences", eligibility rules should keep tips from people who already use a feature, and display frequency should be reasonable, for example "once every 24 hours". NN/g recommends contextual help over tutorials, highlighting a feature when it becomes actionable, and timely, unobtrusive overlays. Material 3 allows a persistent rich tooltip on page load to explain a new feature, with a subhead, but not on icon buttons. Apple and Material agree.
 **Sources:**
 - Apple, "Onboarding", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/onboarding
@@ -45,7 +45,7 @@ This file covers the first-run experience: whether to build a tutorial at all, h
 
 ## EV-ONBOARD-005: Ask for ratings only after real engagement, at a natural pause, and rarely
 **Strength:** standard
-**Claim:** Do not prompt for ratings, reviews or purchases on first launch or during onboarding. Wait until a person has completed meaningful tasks, ask at a natural break rather than mid-task, and space requests out; keep other promotional prompts and notifications out of onboarding too.
+**Claim:** Do not prompt for ratings on first launch or during onboarding, and prefer letting people experience the app before asking for purchases. Wait until a person has completed meaningful tasks, ask at a natural break rather than mid-task, and space requests out; keep other promotional prompts and notifications out of onboarding too.
 **Evidence:** Apple says "Avoid asking for a rating on first launch or during onboarding", to avoid interrupting people mid-task, to consider "at least a week or two between requests", and notes that the system prompt is limited to "three occurrences per app within a 365-day period". Its onboarding guidance says to let people experience the app before prompting for ratings or purchases. Material 3's notifications guidance says onboarding-related notifications or emails should not trigger during onboarding.
 **Sources:**
 - Apple, "Ratings and reviews", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews
