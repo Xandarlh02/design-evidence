@@ -12,7 +12,7 @@ This file covers transient and peripheral messages: snackbars (toasts) and how l
 
 ## EV-OVERLAY-022: Keep actionable snackbars on screen; on the web, repeat auto-dismissing messages inline
 **Strength:** standard
-**Claim:** A snackbar with an action must stay until the person acts on it or dismisses it. One without an action may disappear after 4–10 seconds, but on the web the same information must also be available somewhere that does not vanish, such as an updated button label, so that the disappearance does not impose a time limit.
+**Claim:** A snackbar with an action should stay until the person acts on it or dismisses it. One without an action may disappear after 4–10 seconds, but on the web the same information must also be available somewhere that does not vanish, such as an updated button label, so that the disappearance does not impose a time limit.
 **Evidence:** Material 3 says "Snackbars without actions can auto-dismiss after 4–10 seconds, depending on platform", that snackbars with actions remain until acted on or dismissed, and that on web auto-dismissing snackbars "are inaccessible for people with low vision or who require additional time"; it asks for inline feedback near the triggering control (for example changing "Save" to "Saved") or an actionable snackbar instead. WCAG 2.2 SC 2.2.1 Timing Adjustable, Level A, requires content time limits to be turned off, adjusted or extended unless an exception applies; its Understanding document says a toast that disappears "after 5 seconds" does not set a time limit when users can find the same information another way, otherwise each message must meet the criterion. Errors must never rely on a self-dismissing message (EV-STATE-014); confirming success in place, such as "Save" becoming "Saved", is EV-STATE-013, and in-button progress labels EV-CTRL-008.
 **Sources:**
 - Google, "Snackbar: Guidelines", Material Design 3 — https://m3.material.io/components/snackbar/guidelines
@@ -41,7 +41,7 @@ This file covers transient and peripheral messages: snackbars (toasts) and how l
 
 ## EV-OVERLAY-025: Hover and focus content must be keyboard-reachable, dismissible, hoverable and persistent
 **Strength:** standard
-**Claim:** Content that appears on pointer hover must also appear on keyboard focus, stay visible while the pointer moves onto it, remain until the person moves away, dismisses it or it stops being valid, and be dismissible (for example with Escape) without moving hover or focus. Show only one tooltip at a time.
+**Claim:** Content that appears on pointer hover should also appear on keyboard focus (the Understanding document points to SC 2.1.1 Keyboard for this), and must stay visible while the pointer moves onto it, remain until the person moves away, dismisses it or it stops being valid, and be dismissible (for example with Escape) without moving hover or focus. Show only one tooltip at a time.
 **Evidence:** WCAG 2.2 SC 1.4.13 Content on Hover or Focus, Level AA, requires such content to be dismissible, hoverable and persistent; it names custom tooltips, sub-menus and other non-modal popups as covered, exempts browser tooltips from the HTML title attribute, and notes that hover-triggered content should also be triggerable by keyboard focus. Dismissal is not required when the content communicates an input error or does not obscure or replace other content. The Understanding document explains that screen magnifier users and people with large pointers can otherwise lose the content or be unable to see the page beneath it. Material 3 says tooltips show on hover on desktop or tap-and-hold on mobile, disappear "1.5 seconds after navigating away from the target region", that triggering a new tooltip closes any open one, and that focus must not be trapped in rich tooltips. NN/g says to support both mouse and keyboard hover and notes that tooltips are not normally available on touchscreens. Keyboard operability in general is EV-A11Y-008; never relying on hover at all is EV-RESP-020.
 **Sources:**
 - W3C, "Understanding SC 1.4.13: Content on Hover or Focus", WCAG 2.2 — https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html
@@ -58,7 +58,7 @@ This file covers transient and peripheral messages: snackbars (toasts) and how l
 **Sources:**
 - Apple, "Notifications", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/notifications
 - Google, "Notifications", Material Design 3 content design — https://m3.material.io/foundations/content-design/notifications
-**Applies when:** push and system notifications in iOS, macOS and Android apps; the content advice also suits web push.
+**Applies when:** push and system notifications in iOS, macOS and Android apps; the sources do not address web push.
 **Exception:** Relative day words are acceptable when the notification auto-dismisses at a specific timestamp, per Material.
 
 ## EV-OVERLAY-027: Send fewer notifications, state urgency honestly, and get consent for marketing

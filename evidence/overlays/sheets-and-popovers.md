@@ -11,12 +11,12 @@ This file covers bottom sheets, side sheets, iOS sheets and action sheets, and p
 - Apple, "Modality", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/modality
 - Google, "Bottom sheets: Guidelines", Material Design 3 — https://m3.material.io/components/bottom-sheets/guidelines
 - Nielsen Norman Group, Page Laubheimer, "Bottom Sheets: Definition and UX Guidelines", 2023 — https://www.nngroup.com/articles/bottom-sheet/
-**Applies when:** choosing between a sheet, a full-screen view and a separate page in mobile apps and responsive web interfaces.
+**Applies when:** choosing between a sheet, a full-screen view and a separate page in mobile apps; the cited sources do not address the web.
 
 ## EV-OVERLAY-013: Show one modal layer at a time
 **Strength:** standard
 **Claim:** Do not stack sheets, popovers or dialogs on top of one another; close the current one before opening the next. The routine exception is a single alert or confirmation over the current surface, and never more than one alert at once.
-**Evidence:** Apple's modality guidance says "Let people dismiss a modal view before presenting another one", allows an alert to appear over other modal views, and says "you never want to display more than one alert at the same time". Apple's sheets page says "Display only one sheet at a time from the main interface", and its popovers page says "Never show a cascade or hierarchy of popovers" and that nothing should display on top of a popover except an alert. Material 3 says full-screen dialogs "are the only dialogs over which other dialogs can appear". NN/g reports that in its studies users struggle with stacked bottom sheets, for example confusing the Back button that closes one sheet with the X that closes the whole stack. Apple and Material agree.
+**Evidence:** Apple's modality guidance says "Let people dismiss a modal view before presenting another one", allows an alert to appear over other modal views, and says "you never want to display more than one alert at the same time". Apple's sheets page says "Display only one sheet at a time from the main interface", and its popovers page says "Never show a cascade or hierarchy of popovers" and that nothing should display on top of a popover except an alert. Material 3 says full-screen dialogs "are the only dialogs over which other dialogs can appear". NN/g reports that in its studies users struggle with stacked bottom sheets, and warns that they may confuse the Back button that closes one sheet with the X that closes the whole stack. Apple and Material agree.
 **Sources:**
 - Apple, "Modality", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/modality
 - Apple, "Sheets", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/sheets
@@ -35,7 +35,7 @@ This file covers bottom sheets, side sheets, iOS sheets and action sheets, and p
 - Google, "Bottom sheets: Guidelines", Material Design 3 — https://m3.material.io/components/bottom-sheets/guidelines
 - Google, "Side sheets: Guidelines", Material Design 3 — https://m3.material.io/components/side-sheets/guidelines
 - Nielsen Norman Group, Page Laubheimer, "Bottom Sheets: Definition and UX Guidelines", 2023 — https://www.nngroup.com/articles/bottom-sheet/
-**Applies when:** bottom sheets, side sheets and iOS sheets in mobile apps and responsive web interfaces.
+**Applies when:** bottom sheets, side sheets and iOS sheets in mobile apps; the cited sources do not address the web.
 
 ## EV-OVERLAY-015: Give sheets a visible close control as well as swipe, scrim-tap and Back dismissal
 **Strength:** standard
@@ -49,16 +49,16 @@ This file covers bottom sheets, side sheets, iOS sheets and action sheets, and p
 - Nielsen Norman Group, Page Laubheimer, "Bottom Sheets: Definition and UX Guidelines", 2023 — https://www.nngroup.com/articles/bottom-sheet/
 **Applies when:** modal and expandable bottom sheets, side sheets and iOS sheets.
 
-## EV-OVERLAY-016: Make resizable sheets adjustable without dragging, and start them at about half height
+## EV-OVERLAY-016: Make resizable sheets adjustable without dragging; Material opens modal bottom sheets at no more than half height
 **Strength:** standard
-**Claim:** If a sheet can be resized, include a visible drag handle (grabber) that can be focused and activated to cycle through preset heights, so people who cannot drag or cannot see the screen can resize it. Open a modal bottom sheet at no more than half the screen height.
-**Evidence:** Material 3's accessibility guidance says the top "48dp" of a resizable sheet with a drag handle is interactive, that the handle is focusable in the tab order and toggles heights with Space or Enter, that it is labelled with the button role, and to "Include a single-pointer alternative for any action that can be completed by dragging". Its guidelines cap the initial position of a modal bottom sheet at "50% of the screen height", and its specs give a full-width sheet up to a 640dp maximum. Apple says "Include a grabber in a resizable sheet", notes that people can tap it to cycle through detents and that it works with VoiceOver, and describes the system medium detent as "about half of the fully expanded height", which it suggests supporting on iPhone for progressive disclosure. Apple and Material agree.
+**Claim:** If a sheet can be resized, include a visible drag handle (grabber) that can be focused and activated to cycle through preset heights, so people who cannot drag or cannot see the screen can resize it. Following Material, open a modal bottom sheet at no more than half the screen height; Apple offers a medium detent of about half height but does not require it.
+**Evidence:** Material 3's accessibility guidance says the top "48dp" of a resizable sheet with a drag handle is interactive, that the handle is focusable in the tab order and toggles heights with Space or Enter, that it is labelled with the button role, and to "Include a single-pointer alternative for any action that can be completed by dragging". Its guidelines cap the initial position of a modal bottom sheet at "50% of the screen height", and its specs give a full-width sheet up to a 640dp maximum. Apple says "Include a grabber in a resizable sheet", notes that people can tap it to cycle through detents and that it works with VoiceOver, and describes the system medium detent as "about half of the fully expanded height", which it suggests supporting on iPhone for progressive disclosure, while noting that some sheets, such as the compose sheets in Messages and Mail, display only at full height. Apple and Material agree on the grabber; only Material sets a height cap.
 **Sources:**
 - Google, "Bottom sheets: Accessibility", Material Design 3 — https://m3.material.io/components/bottom-sheets/accessibility
 - Google, "Bottom sheets: Guidelines", Material Design 3 — https://m3.material.io/components/bottom-sheets/guidelines
 - Google, "Bottom sheets: Specs", Material Design 3 — https://m3.material.io/components/bottom-sheets/specs
 - Apple, "Sheets", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/sheets
-**Applies when:** resizable bottom sheets on Android and web per Material, and resizable sheets in iPhone apps per Apple.
+**Applies when:** resizable bottom sheets on Android per Material, and resizable sheets in iPhone apps per Apple.
 
 ## EV-OVERLAY-017: Change the overlay type with the window size
 **Strength:** standard

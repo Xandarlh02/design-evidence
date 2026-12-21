@@ -101,6 +101,7 @@ This file covers how an interface should behave while people wait: which respons
 - Material Design 3, "Loading indicator – Accessibility" — https://m3.material.io/components/loading-indicator/accessibility
 - Apple, "Human Interface Guidelines: Progress indicators" — https://developer.apple.com/design/human-interface-guidelines/progress-indicators
 - Katie Sherwin, "Progress Indicators Make a Slow System Less Insufferable", Nielsen Norman Group, 2014 — https://www.nngroup.com/articles/progress-indicators/
+- W3C, "Understanding SC 4.1.3: Status Messages", WCAG 2.2 — https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
 **Applies when:** every progress bar, spinner, loading indicator and skeleton region. On the web, progress updates also count as status messages under WCAG SC 4.1.3, so they must be exposed to assistive technology (live-region mechanics: EV-A11Y-016).
 
 ## EV-STATE-010: Refresh content automatically, and give pull-to-refresh a visible, non-gesture alternative
@@ -111,7 +112,7 @@ This file covers how an interface should behave while people wait: which respons
 - Apple, "Human Interface Guidelines: Progress indicators" (Refresh content controls) — https://developer.apple.com/design/human-interface-guidelines/progress-indicators
 - Material Design 3, "Loading indicator – Guidelines" — https://m3.material.io/components/loading-indicator/guidelines
 - Material Design 3, "Loading indicator – Accessibility" — https://m3.material.io/components/loading-indicator/accessibility
-**Applies when:** feeds, inboxes, lists and other dynamic content that offers pull-to-refresh (iOS and iPadOS per Apple; Android, specifically Jetpack Compose, per Material). The single-pointer alternative applies wherever the gesture is offered, including the web.
+**Applies when:** feeds, inboxes, lists and other dynamic content that offers pull-to-refresh (iOS and iPadOS per Apple; Android, specifically Jetpack Compose, per Material). On the web, the single-pointer alternative for gestures is covered by EV-RESP-022.
 
 ## EV-STATE-011: Launch straight into usable content; a launch screen should mirror the first screen, not advertise
 **Strength:** standard

@@ -21,7 +21,7 @@ This file covers when a modal dialog or alert is justified, how to write its tit
 - Apple, "Alerts", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/alerts
 - Nielsen Norman Group, Therese Fessenden, "Modal & Nonmodal Dialogs: When (& When Not) to Use Them", 2017 — https://www.nngroup.com/articles/modal-nonmodal-dialog/
 **Applies when:** app launch, page load and multi-step flows such as checkout, on any platform.
-**Exception:** an interruption at launch is acceptable when the app genuinely cannot proceed without it; see EV-ONBOARD-006 for launch-time permission requests.
+**Exception:** see EV-ONBOARD-006 for launch-time permission requests.
 
 ## EV-OVERLAY-003: Confirm only uncommon, consequential actions that cannot be undone; prefer undo
 **Strength:** standard
@@ -57,8 +57,8 @@ This file covers when a modal dialog or alert is justified, how to write its tit
 
 ## EV-OVERLAY-006: Apple and Material disagree on the maximum number of dialog buttons
 **Strength:** standard
-**Claim:** Apple alerts may carry up to three buttons; Material 3 dialogs should carry at most two, one confirming and one dismissing, or a single acknowledgement. Under both, a single-button dialog is for acknowledgement only. Follow the limit of the platform you are designing for.
-**Evidence:** Apple's alerts page says alerts on all platforms display "a title, optional informative text, and up to three buttons", and that a single button that is also the default should be titled Done, not Cancel. Material 3 says "Dialogs should contain a maximum of two actions", that a single action "must be an acknowledgement action", and that a third action such as Learn more is not recommended because it navigates away and leaves the dialog task unfinished. The platforms disagree on the count; on iOS, choices beyond a simple confirm or cancel belong in an action sheet (EV-OVERLAY-019).
+**Claim:** Apple alerts may carry up to three buttons; Material 3 dialogs should carry at most two, one confirming and one dismissing, or a single acknowledgement. Material allows a single button only for acknowledgement; Apple says a single default button should be titled Done, not Cancel. Follow the limit of the platform you are designing for.
+**Evidence:** Apple's alerts page says alerts on all platforms display "a title, optional informative text, and up to three buttons", and that a single button that is also the default should be titled Done, not Cancel. Material 3 says "Dialogs should contain a maximum of two actions", that a single action "must be an acknowledgement action", and that a third action such as Learn more is not recommended because it navigates away and leaves the dialog task unfinished. The platforms disagree on the count; on iOS, choices related to an action the person started belong in an action sheet (EV-OVERLAY-019).
 **Sources:**
 - Apple, "Alerts", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/alerts
 - Google, "Dialogs: Guidelines", Material Design 3 — https://m3.material.io/components/dialogs/guidelines
@@ -83,9 +83,9 @@ This file covers when a modal dialog or alert is justified, how to write its tit
 - W3C WAI, "Dialog (Modal) Pattern", ARIA Authoring Practices Guide — https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
 **Applies when:** confirmations of delete, erase, overwrite, payment and other irreversible actions.
 
-## EV-OVERLAY-009: Always offer a safe way out: a Cancel button and the Escape key
+## EV-OVERLAY-009: Offer a safe way out of any dialog that proposes an action: a Cancel button and the Escape key
 **Strength:** standard
-**Claim:** Every dialog needs a visible way to close it without acting, such as a Cancel or close button that is never disabled, plus the platform's quick-cancel route such as the Escape key on a keyboard.
+**Claim:** Give every dialog that proposes an action a visible way to close it without acting, such as a Cancel or close button that is never disabled, plus the platform's quick-cancel route such as the Escape key on a keyboard. A dialog with a single acknowledgement button is the exception.
 **Evidence:** Apple says that when there is a destructive action, include a Cancel button "to give people a clear, safe way to avoid the action", and supports cancelling with Escape or Command-Period on an attached keyboard. Material 3 says "Dismissive actions are never disabled" and maps Escape to closing the dialog. The APG modal dialog pattern maps Escape to close and strongly recommends that every dialog's tab sequence include a visible button that closes it. An Escape route also satisfies the no-keyboard-trap requirement in EV-A11Y-007.
 **Sources:**
 - Apple, "Alerts", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/alerts
@@ -96,7 +96,7 @@ This file covers when a modal dialog or alert is justified, how to write its tit
 
 ## EV-OVERLAY-010: On the web, give modal dialogs dialog semantics and manage focus in and back out
 **Strength:** standard
-**Claim:** Mark a web dialog container with role `dialog` (or `alertdialog` for a brief, urgent message that needs a response), `aria-modal="true"` and an accessible name from its visible title. Move focus inside when it opens, keep Tab and Shift+Tab cycling within it, and return focus to the control that opened it when it closes. Initial focus usually goes to the first interactive element, but long or structured content may warrant focusing a static element at the top.
+**Claim:** Mark a web dialog container with role `dialog` (or `alertdialog` for a brief, urgent message that needs a response; Material goes further and gives every basic dialog the alert dialog role on the web), `aria-modal="true"` and an accessible name from its visible title. Move focus inside when it opens, keep Tab and Shift+Tab cycling within it, and return focus to the control that opened it when it closes. Initial focus usually goes to the first interactive element, but long or structured content may warrant focusing a static element at the top.
 **Evidence:** The APG modal dialog pattern says windows under a modal dialog are inert, focus moves into the dialog on open, Tab wraps from the last to the first tabbable element, focus returns to the invoking element on close unless that element no longer exists, and the container has role dialog, aria-modal true and either aria-labelledby or aria-label; for long content it advises focusing a static element at the top so the beginning does not scroll out of view. Material 3 says focus "should automatically land on the first interactive element", Tab cycles through the dialog, the dialog's label is typically its headline, and on web basic dialogs should have the alert dialog role. The APG alert dialog pattern describes that role as a modal dialog that "interrupts the user's workflow to communicate an important message and acquire a response". Focus management for overlays and panes on all platforms, including where Apple and Material differ, is EV-A11Y-024.
 **Sources:**
 - W3C WAI, "Dialog (Modal) Pattern", ARIA Authoring Practices Guide — https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
