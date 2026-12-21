@@ -39,7 +39,7 @@ This file covers controls that set a value or state rather than trigger an actio
 
 ## EV-CTRL-012: Label a switch or checkbox with what the "on" state does, in positive words
 **Strength:** standard
-**Claim:** Give every switch and checkbox a short, adjacent label that names what is true when it is on. Avoid questions, neutral wording and negations such as "Don't send me email"; if one label cannot make both states clear, use a pair of labelled radio buttons instead.
+**Claim:** Give every switch and checkbox a short, adjacent label that names what is true when it is on. Avoid questions, neutral wording and negations such as "Don't send me more email"; if one label cannot make both states clear, use a pair of labelled radio buttons instead.
 **Evidence:** Material: "Switches should always be paired with an inline label", and "A label should describe what the control does when the switch is on"; label text should not be placed inside the switch. NN/g's toggle guidelines say labels "should describe what the control will do when the switch is on; they should not be neutral or ambiguous", suggest testing a label by appending "on/off", and advise against phrasing labels as questions. NN/g's checkbox article asks for "positive and active wording" and labels that tell users what happens both when a box is checked and when it is left unchecked, otherwise two radio buttons. Apple likewise allows a pair of radio buttons where "a single checkbox doesn’t clearly communicate the opposing states". Material's filter-chip guidance also says to avoid negative phrases.
 **Sources:**
 - Material Design 3, "Switch: Guidelines" — https://m3.material.io/components/switch/guidelines
