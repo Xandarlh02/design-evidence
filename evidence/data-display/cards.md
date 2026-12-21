@@ -21,9 +21,9 @@ This file covers cards: a card as one subject, when cards beat lists and when th
 - Material Design 3, "Cards – Guidelines" — https://m3.material.io/components/cards/guidelines
 **Applies when:** choosing between cards, lists, grids and tables for a collection, on any platform.
 
-## EV-DATA-013: Decide whether the card or its controls are the target; Material forbids actions on an actionable card, NN/g accepts a whole-card link with secondary buttons
+## EV-DATA-013: Decide whether the card or its controls are the target; Material says not to put actions on an actionable card, NN/g accepts a whole-card link with secondary buttons
 **Strength:** standard
-**Claim:** Material makes a card either directly actionable with no buttons or links inside, or a plain container whose buttons and links are the only targets; it does not allow both. NN/g describes the common web pattern of a card that opens its detail page when clicked anywhere, with a few secondary buttons or links inside, and credits the large target for better usability. Pick one model per card and make the result clear to every input method.
+**Claim:** Material makes a card either directly actionable with no buttons or links inside, or a plain container whose buttons and links are the only targets, and says an action should not be placed on an actionable surface. NN/g describes the common web pattern of a card that opens its detail page when clicked anywhere, with a few secondary buttons or links inside, and credits the large target for better usability. Pick one model per card and make the result clear to every input method.
 **Evidence:** Material's cards accessibility page says a card can be a non-actionable container holding buttons and links, or directly actionable without any, to avoid stacking actionable elements, and that an action should not be placed on an actionable surface; actionable cards ripple and show a hover state, non-actionable cards do not. Material's guidelines also say a card "can be one large touch target triggering an expanded detail screen". NN/g says that in most implementations clicking or tapping anywhere on a card goes to a details page, some cards also include secondary call-to-action buttons or links, and the larger touch zone substantially improves usability on touch and mouse devices, citing Fitts' Law.
 **Sources:**
 - Material Design 3, "Cards – Accessibility" — https://m3.material.io/components/cards/accessibility
@@ -33,7 +33,7 @@ This file covers cards: a card as one subject, when cards beat lists and when th
 
 ## EV-DATA-014: Give actionable cards one tab stop and a role; let non-actionable cards pass focus to their controls
 **Strength:** standard
-**Claim:** A directly actionable card is one tab stop with a button or link role. A non-actionable card is not a tab stop and has no role; every button and link inside it is, and all of them are visited before focus moves to the next card. Screen readers should hear the card's content in a sensible order, with decorative images hidden.
+**Claim:** A directly actionable card is one tab stop and can take a button or link role, depending on what it does. A non-actionable card is not a tab stop and has no role; every button and link inside it is, and all of them are visited before focus moves to the next card. Screen readers should hear the card's content in a sensible order, with decorative images hidden.
 **Evidence:** Material says all interactive elements of cards need a tab stop, directly actionable cards are tab stops, and for non-actionable cards every actionable element in the card is a tab stop, so they are all visited before focus moves to the next card. It says directly actionable cards can have the button or link role, non-actionable cards are purely containers that need no role, a decorative image should be hidden from screen readers, and gives an example reading order of heading, image, body text, primary button, secondary button. Space or Enter performs the action or opens a secondary action such as a menu.
 **Sources:**
 - Material Design 3, "Cards – Accessibility" — https://m3.material.io/components/cards/accessibility

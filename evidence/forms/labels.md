@@ -14,10 +14,10 @@ This file covers how to position and display field labels in forms. The claims a
 ## EV-FORM-002: Do not use placeholder text as the only label
 **Strength:** research-backed
 **Claim:** Always provide a persistent visible label outside the input field. Never rely on placeholder text alone to identify what a field expects.
-**Evidence:** NN/g's article on placeholder usability identifies seven failure modes: placeholder text disappears on focus, straining short-term memory; users cannot review their answers before submission; keyboard-navigation users never see the placeholder text vanish; eyetracking shows users scan past pre-filled-looking fields; and some placeholders require manual deletion before typing. The article also flags poor contrast and inconsistent screen reader support as accessibility problems.
+**Evidence:** NN/g's article on placeholder usability identifies seven failure modes, including: placeholder text disappears on focus, straining short-term memory; users cannot review their answers before submission; keyboard users who tab quickly into a field may not read the placeholder before it disappears; eyetracking shows users scan past pre-filled-looking fields; and some placeholders require manual deletion before typing. The article also flags poor contrast and inconsistent screen reader support as accessibility problems.
 **Sources:**
-- Nielsen Norman Group, "Placeholders in Form Fields Are Harmful", 2014 — https://www.nngroup.com/articles/form-design-placeholders/
-**Applies when:** all form fields regardless of length or context.
+- Katie Sherwin, "Placeholders in Form Fields Are Harmful", Nielsen Norman Group, 2014 — https://www.nngroup.com/articles/form-design-placeholders/
+**Applies when:** all form fields; the article says the strain on memory is greatest on complex or rarely used forms.
 **Exception:** A single search field may use hint text that names what is searched as its visible cue, provided the hint is also the field's accessible name; Apple and Material both use this pattern (see EV-SEARCH-003).
 
 ## EV-FORM-003: Keep labels visible at all times
@@ -25,7 +25,7 @@ This file covers how to position and display field labels in forms. The claims a
 **Claim:** Labels must remain visible while the user is filling in a field. Do not use patterns — such as floating or disappearing labels — that hide the label text once the user starts typing.
 **Evidence:** NN/g's placeholder research qualitatively documents failure modes of disappearing label text: it strains short-term memory, prevents answer verification before submission, and makes error recovery difficult because users no longer see the field description when an error message appears. No published study has measured label visibility in isolation as a controlled variable; this guidance reflects professional consensus derived from those documented failure modes.
 **Sources:**
-- Nielsen Norman Group, "Placeholders in Form Fields Are Harmful", 2014 — https://www.nngroup.com/articles/form-design-placeholders/
+- Katie Sherwin, "Placeholders in Form Fields Are Harmful", Nielsen Norman Group, 2014 — https://www.nngroup.com/articles/form-design-placeholders/
 - Nielsen Norman Group, "Web Form Design", 2016 — https://www.nngroup.com/articles/web-form-design/
 **Applies when:** all form fields.
 **Exception:** Floating-label patterns that keep the label visible in a smaller position above the input (rather than hiding it entirely) may be acceptable if contrast and legibility are maintained.

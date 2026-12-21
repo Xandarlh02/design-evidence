@@ -85,7 +85,7 @@ This file covers data tables and charts: table semantics and captions, numeric a
 **Sources:**
 - Apple, "Charts", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/charts
 **Applies when:** bar, line and point charts with numeric axes, in Apple platform apps; the reasoning is general to chart reading.
-**Exception:** Apple notes that a zero baseline can obscure meaningful differences in data that sits far from zero; this mainly applies to line and point charts, not bars.
+**Exception:** Apple notes that a zero baseline can obscure meaningful differences in data that sits far from zero, such as heart rate, and says to choose the lower bound by mark type and chart use.
 
 ## EV-DATA-026: Never hide critical values behind chart interaction; make interactive charts easy to target and navigate
 **Strength:** standard
@@ -93,4 +93,4 @@ This file covers data tables and charts: table semantics and captions, numeric a
 **Evidence:** Apple's Charts page says to let people interact with data when it makes sense but not to require interaction to reveal critical information, to consider expanding the hit target to the entire plot area when marks are too small to target, and to give keyboard, Full Keyboard Access and Switch Control users a logical, predictable path or let them move among subsets of values. It says to highlight changes to marks or axes in ways beyond animation so VoiceOver users and people who turn off animations notice them. On labels it says to include context such as the date with each value, to use actual values instead of subjective words such as rapidly or gradually, to write unambiguous formats ("June 6" rather than "6/6", "60 minutes" rather than "60m"), and to describe what a series represents rather than its colour.
 **Sources:**
 - Apple, "Charts", Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/charts
-**Applies when:** interactive or data-dense charts in Apple platform apps. Apple's accessibility-label advice also applies to text alternatives for charts on the web (see EV-DATA-023).
+**Applies when:** interactive or data-dense charts in Apple platform apps. Apple's accessibility-label advice can also inform text alternatives for charts on the web (see EV-DATA-023), though Apple does not address the web.
